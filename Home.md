@@ -26,3 +26,7 @@ sudo keytool -importcert -alias AppleAAAPushCert -keystore /Library/Java/JavaVir
 
 4. Reboot System or JVM
 
+### General OpenSslEngine problem
+This is usually caused of the missing trust of Apns certification by JVM. And there are two ways to solve the problem:
+1. Update AAA cert by the method mention above.
+2. Use pushy [setTrustedServerCertificateChain](https://pushy-apns.org/apidocs/0.14/com/eatthepath/pushy/apns/ApnsClientBuilder.html#setTrustedServerCertificateChain(java.security.cert.X509Certificate...)) in [Code](https://github.com/startalkIM/push_service/blob/master/src/main/java/com/qunar/qchat/service/IosNewPushService.java#L106) 
